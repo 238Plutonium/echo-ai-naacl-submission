@@ -28,7 +28,7 @@ Health check: https://chive-shrouded-gag.ngrok-free.dev/api/status should report
 python3 evaluation/verify_results.py
 ```
 
-Recomputes the no-frame contrast and archived citation metrics; checks consistency of the stored human answer-packet aggregate (4.26/5). It does not rerun models or re-score individual human sheets.
+The script uses the saved results to recalculate the four AI judges’ average scores across 25 answers. It also checks the reported results for the missing-screen-image test and the citation review.
 
 ## Evaluation packages
 
