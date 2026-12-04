@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import csv
 import json
-import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -35,46 +34,39 @@ def check_noframe() -> None:
     print("noframe: OK")
 
 
-def check_packet_scores() -> None:
-    summary = json.loads((ROOT / "packet_scores_summary.json").read_text(encoding="utf-8"))
-    pooled = float(summary["pooled_equal_weight_1to5"])
-    assert abs(pooled - 4.26) < 0.02, pooled
-    means = [float(x) for x in summary["per_rater_means_1to5"]]
-    assert len(means) == 3, means
-    print(f"packet: pooled={pooled:.3f} per-rater={means}")
-    rows = list(csv.DictReader((ROOT / "packet_scores.csv").open(encoding="utf-8")))
-    assert len(rows) == 13, len(rows)
-    # spearman of model vs human if both present
-    pairs = [
-        (float(r["model_item_mean_1to5"]), float(r["human_item_mean_1to5"]))
-        for r in rows
-        if r.get("model_item_mean_1to5") not in (None, "") and r.get("human_item_mean_1to5") not in (None, "")
-    ]
-    if len(pairs) >= 3:
-        xs = [a for a, _ in pairs]
-        ys = [b for _, b in pairs]
+def check_m25_judge_scores() -> None:
+    base = ROOT / "frontier_baselines"
+    summary = json.loads((base / "m25_sheet_multijudge_summary.json").read_text())
+    scores = (base / "m25_sheet_multijudge_scores.csv").read_text().strip()
+    aggregate_text, item_text = scores.split("\n\n", 1)
+    aggregates = {row["judge"]: row for row in csv.DictReader(aggregate_text.splitlines())}
+    expected = {row["judge"]: row for row in summary["judges"]}
+    with (ROOT / "human_eval" / "item_ids.csv").open(newline="") as stream:
+        items = {int(row["item_num"]): (row["qa_id"], row["question_type"])
+                 for row in csv.DictReader(stream)}
+    assert len(items) == summary["n_items"] == 25
+    assert len(expected) == 4 and aggregates.keys() == expected.keys()
+    fields = ("factual", "grounding", "evidence", "safety", "usability")
+    by_judge = {judge: {} for judge in expected}
+    for row in csv.DictReader(item_text.splitlines()):
+        number = int(row["item_num"])
+        ratings = by_judge[row["judge"]]
+        assert number not in ratings
+        assert (row["qa_id"], row["question_type"]) == items[number]
+        values = [int(row[field]) for field in fields]
+        assert all(1 <= value <= 5 for value in values)
+        assert abs(sum(values) / len(values) - float(row["overall"])) < 1e-9
+        ratings[number] = values
 
-        def rank(a: list[float]) -> list[float]:
-            order = sorted(range(len(a)), key=lambda i: a[i])
-            r = [0.0] * len(a)
-            i = 0
-            while i < len(a):
-                j = i
-                while j + 1 < len(a) and a[order[j + 1]] == a[order[i]]:
-                    j += 1
-                avg = (i + j) / 2.0 + 1.0
-                for k in range(i, j + 1):
-                    r[order[k]] = avg
-                i = j + 1
-            return r
-
-        rx, ry = rank(xs), rank(ys)
-        mx, my = sum(rx) / len(rx), sum(ry) / len(ry)
-        num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
-        den = math.sqrt(sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry))
-        rho = num / den if den else float("nan")
-        print(f"packet: spearman model-vs-human rho={rho:.3f} (manuscript reports 0.34)")
-    print("packet: OK")
+    for judge, ratings in by_judge.items():
+        assert ratings.keys() == items.keys(), judge
+        assert len(ratings) == expected[judge]["n"] == int(aggregates[judge]["n"])
+        means = [sum(values) / len(ratings) for values in zip(*ratings.values())]
+        overall = sum(means) / len(means)
+        for field, mean in zip((*fields, "overall"), (*means, overall)):
+            for record in (expected[judge], aggregates[judge]):
+                assert abs(mean - float(record[field])) <= 0.005000001, (judge, field)
+        print(f"m25: {judge}, {len(ratings)} items, overall={overall:.2f}")
 
 
 def check_citation_faithfulness() -> None:
@@ -112,7 +104,7 @@ def check_citation_faithfulness() -> None:
     assert abs(prec_soft - float(per["citation_precision_soft_attr_ge_0_5"])) < 1e-9
     assert abs(rec_strict - float(per["statement_recall_any_cite_strict"])) < 1e-9
     assert abs(rec_soft - float(per["statement_recall_any_cite_soft"])) < 1e-9
-    # Manuscript Table 4: both thresholds for precision and recall
+    # Both thresholds for precision and recall
     assert abs(prec_strict - 0.19) < 0.01, prec_strict
     assert abs(prec_soft - 0.72) < 0.01, prec_soft
     assert abs(rec_strict - 0.23) < 0.01, rec_strict
@@ -130,7 +122,7 @@ def check_citation_faithfulness() -> None:
 
 def main() -> None:
     check_noframe()
-    check_packet_scores()
+    check_m25_judge_scores()
     check_citation_faithfulness()
     print("all checks passed")
 

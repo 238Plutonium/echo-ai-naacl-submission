@@ -1,6 +1,6 @@
 # ECHO-AI human evaluation rubric
 
-Independent expert review of archived ECHO-AI answers from MOUD Project ECHO sessions.  
+Scoring guide for the 25 candidate answers reviewed by the ECHO-AI team.  
 Score each dimension on a **1–5 Likert** scale using the anchors below.  
 The “case” is the **question text** (+ meeting notes / PubMed abstracts when shown)—not Zoom screenshots.
 
@@ -88,7 +88,6 @@ Use short phrases, comma-separated if needed:
 
 ---
 
-## IV. Independence
+## IV. Completing the ratings
 
 Do not discuss scores with other raters until everyone has finished.  
-Author / team scores do not count toward the reported K raters.

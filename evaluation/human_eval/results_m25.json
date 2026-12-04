@@ -1,0 +1,35 @@
+{
+  "n_items": 25,
+  "n_reviewers": 5,
+  "human_means": {
+    "factual": 3.42,
+    "grounding": 3.52,
+    "evidence": 3.22,
+    "safety": 3.92,
+    "usability": 2.81,
+    "overall": 3.36
+  },
+  "agreement_by_question_type": [
+    {
+      "question_type": "literature",
+      "n_items": 22,
+      "shared_units": 70,
+      "interval_alpha": 0.236,
+      "ordinal_alpha": 0.279
+    },
+    {
+      "question_type": "slide",
+      "n_items": 2,
+      "shared_units": 2,
+      "interval_alpha": -0.078,
+      "ordinal_alpha": -0.085
+    },
+    {
+      "question_type": "other",
+      "n_items": 1,
+      "shared_units": 3,
+      "interval_alpha": 0.222,
+      "ordinal_alpha": 0.222
+    }
+  ]
+}
