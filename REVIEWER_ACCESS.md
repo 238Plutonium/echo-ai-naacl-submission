@@ -13,7 +13,6 @@ Health check: https://chive-shrouded-gag.ngrok-free.dev/api/status should report
 ## Video
 
 - Screencast (2:09): https://www.youtube.com/watch?v=WwFCYDoYzm8
-- Full September 2026 recording: https://psu.mediaspace.kaltura.com/media/t/1_0syzr0gf
 
 ## Manuscript and source
 
