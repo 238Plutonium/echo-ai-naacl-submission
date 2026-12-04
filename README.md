@@ -56,13 +56,13 @@ The website uses port 8080 and defaults to a bot backend at
 
 ## Evaluation and reproducibility
 
-The [evaluation guide](evaluation/README.md) links the archived replay
-outputs, routing benchmarks, citation audit, and 25-answer evaluation.
-Five ECHO-AI team experts rated the answers, and four language models
-scored the same packet. The release includes the
-[rubric](evaluation/human_eval/RUBRIC.md),
-[human aggregate results](evaluation/human_eval/results_m25.json), and
-[item-level model scores](evaluation/frontier_baselines/m25_sheet_multijudge_scores.csv).
+Five ECHO-AI team experts and four model judges rated the same 25
+answers. See the [item index](evaluation/human_eval/item_ids.csv) and
+[model scores](evaluation/frontier_baselines/m25_sheet_multijudge_scores.csv).
+
+- [Recorded replays](evaluation/recorded_replay/) and [speech-recall results](evaluation/speech_recall_ablation/)
+- [Saved routing decisions and timings](evaluation/routing_comparison/)
+- [Citation attribution](evaluation/citation_faithfulness/) and [claim-level audit](evaluation/claim_level_audit/)
 
 From the repository root, run:
 

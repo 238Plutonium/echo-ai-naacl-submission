@@ -30,4 +30,4 @@ This is a lexical assertion–PMID screen. It is not an ALCE attribution rate an
 
 ## Abstract access
 
-The original abstract cache is retained by the authors rather than redistributed without confirmed permission. `abstract_pmids.txt` lists the archived cache identifiers. Use `python3 evaluation/fetch_abstracts.py --pmids evaluation/claim_level_audit/abstract_pmids.txt --output evaluation/claim_level_audit/abstract_cache.json` from the repository root to fetch currently available PubMed records. Retrieved text may differ from the historical cache. The archived evaluation labels and metrics are unchanged.
+The [PMID list](abstract_pmids.txt) identifies the PubMed records used in the archived cache. The [claim labels](claim_unit_labels.csv) and [summary](claim_audit_summary.json) record the results reported here.

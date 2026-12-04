@@ -2,17 +2,16 @@
 
 Compares ECHO-AI’s rule-based focus and retrieval-intent routers, plus delivery policies for speech recall and zero-frame visual asks, against simple always-* baselines and optional LLM classifiers.
 
-## How to run
+## Archived results
 
-Run the commands in a disposable checkout: the original runner regenerates the output files in this directory. Preserve the archived results separately.
+- [Predictions and timings](routing_method_predictions.csv)
+- [Summary](routing_comparison_summary.json)
+- Reference labels: [context selection](gold_focus.jsonl) and [retrieval intent](gold_retrieval.jsonl)
 
-```bash
-cd evaluation/routing_comparison
-python3 run_routing_baselines.py
-python3 run_routing_baselines.py --skip-llm   # rule/always-* + archived E2E only
-```
-
-`EVAL_ROOT` defaults to the parent of this folder (`evaluation/` or `eval/`). Optional: `ECHO_VLLM_URL` (default `http://127.0.0.1:8001/v1`).
+The [runner](run_routing_baselines.py) shows how the benchmark was
+generated. Rebuilding the original benchmark requires the question
+packet and held-out question files. The LLM comparison also requires
+a running model endpoint.
 
 ## Label provenance
 
@@ -47,4 +46,4 @@ Rule vs LLM focus: about 1780× lower mean latency (0.028 ms vs 49.8 ms).
 | Always none | 0.625 | — |
 | LLM intent (Qwen3-4B) | 0.469 | 68.7 ms |
 
-Rule vs LLM intent: about 310× lower mean latency. On this label set the rule also out-accuracies the LLM intent classifier.
+The rule-based router made 22 of 32 correct decisions, compared with 15 of 32 for the LLM classifier. Mean decision times were 0.221 ms and 68.7 ms, respectively.
