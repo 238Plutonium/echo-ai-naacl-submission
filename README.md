@@ -56,7 +56,7 @@ The website uses port 8080 and defaults to a bot backend at
 
 ## Evaluation and reproducibility
 
-Five ECHO-AI team experts and four model judges rated the same 25
+Five ECHO team experts and four model judges rated the same 25
 answers. See the [item index](evaluation/human_eval/item_ids.csv) and
 [model scores](evaluation/frontier_baselines/m25_sheet_multijudge_scores.csv).
 
